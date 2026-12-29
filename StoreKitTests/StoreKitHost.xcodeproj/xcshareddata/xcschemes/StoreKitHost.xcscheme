@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme version="1.7">
+  <BuildAction buildImplicitDependencies="YES" parallelizeBuildables="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForTesting="YES" buildForRunning="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="HOST" BuildableName="StoreKitHost.app" BlueprintName="StoreKitHost" ReferencedContainer="container:StoreKitHost.xcodeproj"/>
+      </BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB">
+    <Testables>
+      <TestableReference skipped="NO" parallelizable="NO">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="TESTS" BuildableName="StoreKitTests.xctest" BlueprintName="StoreKitTests" ReferencedContainer="container:StoreKitHost.xcodeproj"/>
+      </TestableReference>
+    </Testables>
+  </TestAction>
+  <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB">
+    <BuildableProductRunnable runnableDebuggingMode="0">
+      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="HOST" BuildableName="StoreKitHost.app" BlueprintName="StoreKitHost" ReferencedContainer="container:StoreKitHost.xcodeproj"/>
+    </BuildableProductRunnable>
+    <StoreKitConfigurationFileReference identifier="../../NotifyKit.storekit"/>
+  </LaunchAction>
+</Scheme>

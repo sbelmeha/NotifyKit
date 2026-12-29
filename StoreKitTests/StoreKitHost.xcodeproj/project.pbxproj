@@ -1,0 +1,36 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ objectVersion = 60;
+ objects = {
+   PROJECT = {isa = PBXProject; buildConfigurationList = CONFIG; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = ROOT; productRefGroup = PRODUCTS; projectDirPath = ""; projectRoot = ""; targets = (HOST, TESTS); packageReferences = (PACKAGE); };
+   ROOT = {isa = PBXGroup; children = (APPFILE, TESTFILE, CATALOG, PRODUCTS); sourceTree = "<group>"; };
+   PRODUCTS = {isa = PBXGroup; children = (APP, BUNDLE); name = Products; sourceTree = "<group>"; };
+   APPFILE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Host.swift; sourceTree = "<group>"; };
+   TESTFILE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitIntegrationTests.swift; sourceTree = "<group>"; };
+   CATALOG = {isa = PBXFileReference; lastKnownFileType = text; path = NotifyKit.storekit; sourceTree = "<group>"; };
+   APP = {isa = PBXFileReference; explicitFileType = wrapper.application; path = StoreKitHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+   BUNDLE = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = StoreKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+   PACKAGE = {isa = XCLocalSwiftPackageReference; relativePath = ".."; };
+   SDK = {isa = XCSwiftPackageProductDependency; package = PACKAGE; productName = NotifyKit; };
+   SDKLINK = {isa = PBXBuildFile; productRef = SDK; };
+   APPSOURCE = {isa = PBXBuildFile; fileRef = APPFILE; };
+   TESTSOURCE = {isa = PBXBuildFile; fileRef = TESTFILE; };
+   RESOURCE = {isa = PBXBuildFile; fileRef = CATALOG; };
+   HOST = {isa = PBXNativeTarget; buildConfigurationList = APPSETTINGS; buildPhases = (APPSOURCES, RESOURCES); dependencies = (); name = StoreKitHost; productName = StoreKitHost; productReference = APP; productType = "com.apple.product-type.application"; };
+   TESTS = {isa = PBXNativeTarget; buildConfigurationList = TESTSETTINGS; buildPhases = (TESTSOURCES, FRAMEWORKS); dependencies = (HOSTDEP); name = StoreKitTests; packageProductDependencies = (SDK); productName = StoreKitTests; productReference = BUNDLE; productType = "com.apple.product-type.bundle.unit-test"; };
+   HOSTDEP = {isa = PBXTargetDependency; target = HOST; targetProxy = PROXY; };
+   PROXY = {isa = PBXContainerItemProxy; containerPortal = PROJECT; proxyType = 1; remoteGlobalIDString = HOST; remoteInfo = StoreKitHost; };
+   APPSOURCES = {isa = PBXSourcesBuildPhase; files = (APPSOURCE); };
+   TESTSOURCES = {isa = PBXSourcesBuildPhase; files = (TESTSOURCE); };
+   RESOURCES = {isa = PBXResourcesBuildPhase; files = (RESOURCE); };
+   FRAMEWORKS = {isa = PBXFrameworksBuildPhase; files = (SDKLINK); };
+   CONFIG = {isa = XCConfigurationList; buildConfigurations = (DEBUG); defaultConfigurationName = Debug; };
+   APPSETTINGS = {isa = XCConfigurationList; buildConfigurations = (APPDEBUG); defaultConfigurationName = Debug; };
+   TESTSETTINGS = {isa = XCConfigurationList; buildConfigurations = (TESTDEBUG); defaultConfigurationName = Debug; };
+   DEBUG = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; ONLY_ACTIVE_ARCH = YES; PRODUCT_NAME = "$(TARGET_NAME)"; ALWAYS_SEARCH_USER_PATHS = NO; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; GENERATE_INFOPLIST_FILE = YES; TARGETED_DEVICE_FAMILY = "1,2"; }; };
+   APPDEBUG = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.notifykit.StoreKitHost; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; }; };
+   TESTDEBUG = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.notifykit.StoreKitTests; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StoreKitHost.app/StoreKitHost"; }; };
+ };
+ rootObject = PROJECT;
+}

@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "notify-credential"
+description = "Notify project or session credential"
+regex = '''ntf_(dev|session)_[a-f0-9]{64,96}'''
+
+[[rules]]
+id = "notify-operator-token"
+description = "Literal Notify admin or metrics token"
+regex = '''NOTIFY_(ADMIN|METRICS)_TOKEN(["']?\s*[:=]\s*|"\s+value\s*=\s*)["']?[a-zA-Z0-9_./+=-]{32,}'''
